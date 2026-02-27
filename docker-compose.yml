@@ -8,10 +8,6 @@ services:
       - ./src:/var/www/html
     networks:
       - app-network
-    environment:
-      SUPABASE_URL: data
-      SUPABASE_KEY: data
-      SUPABASE_SERVICE_ROLE: data
 
   web:
     image: nginx:latest

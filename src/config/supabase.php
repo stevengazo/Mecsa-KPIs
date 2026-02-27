@@ -18,15 +18,15 @@ declare(strict_types=1);
 | - Variables del servidor en producción
 */
 
-$supabase_url = getenv('SUPABASE_URL') ?: 'https://awhuzekjpoapamijlvua.supabase.co';
+$supabase_url = getenv('SUPABASE_URL') ?: 'Demo...';
 
-$supabase_key = getenv('SUPABASE_KEY') ?: 'sb_publishable_G6dRjvRfALqwuYaG1kew7w_Xud8hTgb';
+$supabase_key = getenv('SUPABASE_KEY') ?: 'demo...';
 
 /*
 | Service Role Key
 | SOLO backend. Nunca exponer en cliente.
 */
-$supabase_service_role = getenv('SUPABASE_SERVICE_ROLE') ?: 'sb_secret_C-Z-MttzHCPnOR1y2Py4rw_VSsTvV_w';
+$supabase_service_role = getenv('SUPABASE_SERVICE_ROLE') ?: 'demo...';
 
 
 /*
@@ -39,9 +39,15 @@ $supabase_service_role = getenv('SUPABASE_SERVICE_ROLE') ?: 'sb_secret_C-Z-MttzH
 $is_production = false;
 
 if (isset($_SERVER['HTTP_HOST'])) {
+    echo "Host: " . $_SERVER['HTTP_HOST'] . "\n";
     $is_production = strpos($_SERVER['HTTP_HOST'], 'grupomecsa.net') !== false;
 }
 
+
+
+echo "Supabase URL: $supabase_url\n";
+echo "Supabase Key: " . ($is_production ? '***' : $supabase_key) . "\n";
+echo "Supabase Service Role: " . ($is_production ? '***' : $supabase_service_role) . "\n";
 
 /*
 |--------------------------------------------------------------------------
@@ -54,6 +60,7 @@ if (isset($_SERVER['HTTP_HOST'])) {
 $local_cfg = dirname(__DIR__) . '/local.supabase.php';
 
 if (!$is_production && file_exists($local_cfg)) {
+    echo "Cargando configuración local desde: $local_cfg\n";
     require_once $local_cfg;
 }
 
