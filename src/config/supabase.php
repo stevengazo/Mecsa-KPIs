@@ -39,15 +39,11 @@ $supabase_service_role = getenv('SUPABASE_SERVICE_ROLE') ?: 'demo...';
 $is_production = false;
 
 if (isset($_SERVER['HTTP_HOST'])) {
-    echo "Host: " . $_SERVER['HTTP_HOST'] . "\n";
-    $is_production = strpos($_SERVER['HTTP_HOST'], 'grupomecsa.net') !== false;
+   $is_production = strpos($_SERVER['HTTP_HOST'], 'grupomecsa.net') !== false;
 }
 
 
 
-echo "Supabase URL: $supabase_url\n";
-echo "Supabase Key: " . ($is_production ? '***' : $supabase_key) . "\n";
-echo "Supabase Service Role: " . ($is_production ? '***' : $supabase_service_role) . "\n";
 
 /*
 |--------------------------------------------------------------------------
