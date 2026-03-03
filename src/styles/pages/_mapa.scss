@@ -1,0 +1,129 @@
+@use '../core/variables_pos' as *;
+
+// Mapa POS
+.map-container {
+    position: relative;
+    width: 100%;
+    margin: 0;
+}
+
+.map-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.point {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: $dark-bg;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px $primary-dark-color, 0 0 25px $primary-dark-color;
+    cursor: pointer;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.25s ease;
+    z-index: 2;
+}
+
+.point:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+@keyframes pulse-glow {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.9), 0 0 25px rgba(0, 191, 255, 0.6);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        box-shadow: 0 0 22px rgba(0, 191, 255, 1), 0 0 40px rgba(0, 191, 255, 0.8);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.9), 0 0 25px rgba(0, 191, 255, 0.6);
+    }
+}
+
+.point[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 153, 204, 0.95);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.point.mexico {
+    top: 40%;
+    left: 26%;
+}
+
+.point.guatemala {
+    top: 68%;
+    left: 47%;
+}
+
+.point.belice {
+    top: 60%;
+    left: 49%;
+}
+
+.point.salvador {
+    top: 74%;
+    left: 49%;
+}
+
+.point.honduras {
+    top: 70%;
+    left: 53%;
+}
+
+.point.nicaragua {
+    top: 80%;
+    left: 55%;
+}
+
+.point.costa-rica {
+    top: 90%;
+    left: 57%;
+}
+
+.point.panama {
+    top: 95%;
+    left: 63%;
+}
+
+.point.cuba {
+    top: 59%;
+    left: 70%;
+}
+
+.point.jamaica {
+    top: 52%;
+    left: 75%;
+}
+
+.point.haiti {
+    top: 56%;
+    left: 77%;
+}
+
+.point.republica-dominicana {
+    top: 57%;
+    left: 82%;
+}
+
+.point.puerto-rico {
+    top: 60%;
+    left: 88%;
+}

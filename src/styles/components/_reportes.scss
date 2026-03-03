@@ -1,0 +1,137 @@
+// Reportes Dashboard Styles
+
+.reportes-dashboard {
+    .kpi-card {
+        border-radius: 1.25rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.03) !important;
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.1;
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    .chart-card {
+        border-radius: 1.25rem;
+        border: 1px solid rgba(0, 0, 0, 0.03) !important;
+
+        .card-header {
+            background: transparent;
+            border-bottom: none;
+            padding: 1.75rem 1.75rem 0.5rem;
+
+            h6 {
+                font-weight: 800;
+                color: #0f172a;
+                font-size: 1.1rem;
+            }
+        }
+
+        .card-body {
+            padding: 1rem 1.75rem 1.75rem;
+        }
+    }
+
+    // Top sold section
+    .top-sold-section {
+        .section-card {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(0, 0, 0, 0.03) !important;
+        }
+
+        .sold-item {
+            padding: 1.25rem 1.75rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s ease;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &:hover {
+                background-color: #f8fafc;
+            }
+
+            .item-index {
+                font-size: 1.5rem;
+                font-weight: 900;
+                color: #3b82f6;
+                width: 40px;
+                opacity: 0.2;
+            }
+
+            .item-info {
+                .item-name {
+                    font-weight: 700;
+                    color: #0f172a;
+                    font-size: 1rem;
+                }
+
+                .item-sub {
+                    font-size: 0.8rem;
+                    color: #64748b;
+                    font-weight: 500;
+                }
+            }
+
+            .item-total {
+                font-weight: 800;
+                color: #0f172a;
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    // Quick Action Buttons
+    .quick-action-btn {
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        border-radius: 1rem;
+        padding: 2rem;
+        transition: all 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: #3b82f6;
+        }
+
+        i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h6 {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0;
+        }
+    }
+}

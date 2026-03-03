@@ -1,0 +1,101 @@
+@use '../core/variables_pos' as *;
+// Reuse styles from productos to ensure consistency
+
+// Shared styles (could be moved to a common partial if strict DRY is needed)
+// For now, we replicate what was done in _productos.scss
+
+.table-gm-container {
+    border-radius: 8px;
+    overflow: hidden;
+
+    .table {
+        margin-bottom: 0;
+
+        thead {
+            tr {
+                th {
+                    background-color: $primary-color !important;
+                    color: white !important;
+                    text-transform: uppercase;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    letter-spacing: 0.5px;
+                    border: none;
+                    padding: 15px 10px;
+                    vertical-align: middle;
+
+                    &:first-child {
+                        border-top-left-radius: 8px;
+                    }
+
+                    &:last-child {
+                        border-top-right-radius: 8px;
+                    }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                background-color: white;
+                border-bottom: 1px solid #eee;
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: rgba($primary-color, 0.03);
+                }
+
+                td {
+                    padding: 15px 10px;
+                    vertical-align: middle;
+                    font-size: 0.9rem;
+                    border: none;
+                    color: #555;
+                }
+            }
+        }
+    }
+}
+
+// Consistent Card Styles
+.card.border-0 {
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
+}
+
+// Pagination Styles
+.pagination {
+    .page-item {
+        margin: 0 2px; // Small margins between items if desired, or can be 0 for connected
+
+        .page-link {
+            border: none;
+            color: $secondary-color; // Default text color
+            border-radius: 4px; // Rounded corners for each item
+            padding: 0.375rem 0.75rem;
+
+            &:hover {
+                background-color: #e9ecef;
+                color: $primary-color;
+            }
+
+            &:focus {
+                box-shadow: none;
+            }
+        }
+
+        &.active {
+            .page-link {
+                background-color: $primary-color;
+                border-color: $primary-color;
+                color: white;
+            }
+        }
+
+        &.disabled {
+            .page-link {
+                color: #6c757d;
+                background-color: transparent;
+            }
+        }
+    }
+}

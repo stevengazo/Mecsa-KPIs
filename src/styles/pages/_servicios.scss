@@ -1,0 +1,24 @@
+@use '../core/variables_pos' as *;
+
+// Servicios POS
+.hero-servicios-gm {
+    height: 200px;
+    background-color: $dark-bg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.titulo-servicios-gm {
+    color: $light-bg;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.contenido-imagen img {
+    max-width: 100% !important;
+    object-fit: cover !important;
+    max-height: 300px !important;
+    width: 100% !important;
+}

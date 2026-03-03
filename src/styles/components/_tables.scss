@@ -1,0 +1,172 @@
+@use '../core/variables_pos' as *;
+
+// Tablas POS
+.page-item-gm.active .page-link {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    color: $light-bg;
+}
+
+.col-table-gm {
+    background: none !important;
+    border-bottom: solid $dark-bg;
+    border: none;
+}
+
+.col-table-gm>td {
+    border: none;
+    background: none;
+    border-bottom: solid 1px #dee2e6;
+}
+
+// POS Premium Table Styles (Ported from CMS)
+// ========================================
+
+.table-gm-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+
+    .table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        thead {
+            tr {
+                th {
+                    background-color: $primary-color !important;
+                    color: white !important;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    font-size: 0.75rem;
+                    letter-spacing: 0.5px;
+                    padding: 1.25rem 1rem;
+                    border: none;
+                    vertical-align: middle;
+
+                    &:first-child {
+                        border-top-left-radius: 0;
+                    }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: rgba($primary-color, 0.02);
+                }
+
+                td {
+                    padding: 1rem;
+                    vertical-align: middle;
+                    color: #495057;
+                    border-bottom: 1px solid #f1f3f5;
+                    font-size: 0.9rem;
+
+                    // Ids y texto secundario
+                    .text-id {
+                        font-weight: 600;
+                        color: #adb5bd;
+                    }
+
+                    // Botones de acción
+                    .btn-action {
+                        width: 34px;
+                        height: 34px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 8px;
+                        transition: all 0.2s ease;
+                        border: 1px solid transparent;
+                        background: #f8f9fa;
+                        text-decoration: none;
+                        margin-right: 4px;
+
+                        i {
+                            font-size: 0.9rem;
+                        }
+
+                        &.btn-view {
+                            color: $primary-color;
+                            background: rgba($primary-color, 0.05);
+
+                            &:hover {
+                                background: $primary-color;
+                                color: white;
+                                border-color: $primary-color;
+                            }
+                        }
+
+                        &.btn-edit {
+                            color: $primary-dark-color;
+                            background: rgba($primary-dark-color, 0.05);
+
+                            &:hover {
+                                background: $primary-dark-color;
+                                color: white;
+                                border-color: $primary-dark-color;
+                            }
+                        }
+
+                        &.btn-delete {
+                            color: $red;
+                            background: rgba($red, 0.05);
+
+                            &:hover {
+                                background: $red;
+                                color: white;
+                                border-color: $red;
+                            }
+                        }
+
+                        &.btn-email {
+                            color: $yellow;
+                            background: rgba($yellow, 0.05);
+
+                            &:hover {
+                                background: $yellow;
+                                color: white;
+                                border-color: $yellow;
+                            }
+                        }
+
+                        &.btn-approve {
+                            color: $green;
+                            background: rgba($green, 0.05);
+
+                            &:hover {
+                                background: $green;
+                                color: white;
+                                border-color: $green;
+                            }
+                        }
+
+                        &:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                        }
+                    }
+
+                    // Badges de estado
+                    .badge-gm {
+                        padding: 0.4rem 0.75rem;
+                        border-radius: 30px;
+                        font-weight: 500;
+                        font-size: 0.75rem;
+                    }
+                }
+
+                &:last-child td {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+}

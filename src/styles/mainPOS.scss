@@ -1,0 +1,38 @@
+@use 'sass:color';
+@use 'core/variables_pos' as *;
+
+// 1. Utilities
+
+@use 'utilities/_utilities';
+
+// 2. Components
+
+@use 'components/modals';
+@use 'components/sidebar';
+@use 'components/tables';
+@use 'components/search';
+@use 'components/pagos';
+@use 'components/reportes';
+@use 'components/dashboard';
+@use 'components/login';
+@use 'components/help';
+
+// 3. Pages
+
+@use 'pages/venta';
+@use 'pages/servicios';
+@use 'pages/productos';
+@use 'pages/inventario';
+@use 'pages/nosotros';
+@use 'pages/mapa';
+@use 'pages/custom';
+@use 'pages/contacto';
+@use 'pages/categorias';
+@use 'pages/carousel';
+@use 'pages/breadcrumb';
+@use 'pages/anulaciones';
+
+// 4. Layout
+
+@use 'layout/footer';
+@use 'layout/header';

@@ -1,0 +1,126 @@
+@use '../core/variables_pos' as *;
+
+// Estilos específicos para la página de productos POS
+
+// Table Styling match reference
+.table-gm-container {
+    border-radius: 8px;
+    overflow: hidden; // Ensures header corners can be rounded if needed
+
+    .table {
+        margin-bottom: 0;
+
+        thead {
+            tr {
+                th {
+                    background-color: $primary-color !important;
+                    color: white !important;
+                    text-transform: uppercase;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    letter-spacing: 0.5px;
+                    border: none;
+                    padding: 15px 10px;
+                    vertical-align: middle;
+
+                    &:first-child {
+                        border-top-left-radius: 8px;
+                    }
+
+                    &:last-child {
+                        border-top-right-radius: 8px;
+                    }
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                background-color: white;
+                border-bottom: 1px solid #eee;
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: rgba($primary-color, 0.03);
+                }
+
+                td {
+                    padding: 15px 10px;
+                    vertical-align: middle;
+                    font-size: 0.9rem;
+                    border: none;
+                    color: #555;
+                }
+            }
+        }
+    }
+}
+
+// Stats Cards (Inventory, Activos, etc)
+.card {
+
+    // Ensure cards have that clean, slightly shadowed look from the image
+    &.border-0 {
+        border: none;
+    }
+}
+
+// Search Bar Customization
+.input-group {
+    .form-control {
+        border-right: none;
+
+        &:focus {
+            box-shadow: none;
+            border-color: #dee2e6; // Keep it subtle or match primary
+        }
+    }
+
+    .btn {
+        border-left: none;
+    }
+}
+
+// Action Buttons in Table
+.btn-action {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px; // Slightly rounded square
+    border: none;
+    margin: 0 2px;
+    transition: all 0.2s;
+
+    &.editBtn {
+        background-color: rgba($primary-color, 0.1);
+        color: $primary-color;
+
+        &:hover {
+            background-color: $primary-color;
+            color: white;
+        }
+    }
+
+    &.deleteBtn {
+        background-color: rgba($red, 0.1);
+        color: $red;
+
+        &:hover {
+            background-color: $red;
+            color: white;
+        }
+    }
+}
+
+// Badge customization
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 500;
+
+    &.bg-success {
+        background-color: $green !important;
+    }
+}

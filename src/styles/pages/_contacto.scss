@@ -1,0 +1,77 @@
+@use '../core/variables_pos' as *;
+
+// Contacto POS
+.col-gm-contactenos-left {
+    padding-right: 100px;
+}
+
+.card-horarios-gm {
+    max-width: 100%;
+    background-color: #f8f9fa;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.titulo-horarios-gm {
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #00739a;
+}
+
+.lista-horarios-gm {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-horarios-gm li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 1rem;
+}
+
+.lista-horarios-gm li:last-child {
+    border-bottom: none;
+}
+
+.dia {
+    font-weight: bold;
+}
+
+.hora {
+    color: #333;
+}
+
+.hora.cerrado {
+    color: #eb5757;
+    font-weight: bold;
+}
+
+.b24-form-wrapper.b24-form-border-bottom {
+    border-bottom: none !important;
+}
+
+button.b24-form-btn {
+    background-color: $primary-dark-color !important;
+}
+
+.b24-form-header.b24-form-padding-side {
+    display: none !important;
+}
+
+.b24-form-wrapper.b24-form-border-bottom {
+    margin: 0 !important;
+    max-width: 100% !important;
+}
+
+.b24-form-content.b24-form-padding-side {
+    padding: 0 !important;
+    margin-top: 2rem;
+}
+
+textarea.b24-form-control {
+    height: 300px !important;
+}

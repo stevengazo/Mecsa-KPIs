@@ -1,0 +1,64 @@
+@use '../core/variables_pos' as *;
+
+.overkill-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .stats-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    &:hover .stats-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+.table-hover tbody tr.hover-bg-light:hover {
+    background-color: rgba($primary-color, 0.02) !important;
+
+    .btn-outline-gm-primary {
+        background-color: $primary-color;
+        color: white;
+    }
+}
+
+.btn-outline-gm-primary {
+    color: $primary-color;
+    border-color: rgba($primary-color, 0.3);
+
+    &:hover {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+    }
+}
+
+.smaller {
+    font-size: 0.75rem;
+}
+
+.breadcrumb-item {
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    a {
+        color: #64748b;
+
+        &:hover {
+            color: $primary-color;
+        }
+    }
+
+    &.active {
+        color: #94a3b8;
+    }
+}

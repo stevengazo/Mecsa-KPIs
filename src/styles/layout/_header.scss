@@ -1,0 +1,47 @@
+@use '../core/variables_pos' as *;
+
+// Header POS
+.header {
+	background-color: $dark-bg;
+	color: white;
+
+	.nav-link {
+		font-weight: 500;
+
+		&:hover {
+			color: $primary-color;
+		}
+	}
+}
+
+.navbar-toggler {
+	display: none;
+}
+
+.header-2 .fa-cart-shopping {
+	font-size: 1.5rem;
+}
+
+.navbar-toggler-icon {
+	background-image: url('https://awhuzekjpoapamijlvua.supabase.co/storage/v1/object/public/local/bars-solid-full.svg');
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+.container-gm-header-1 {
+	height: 74px;
+}
+
+.container-gm-header-1>.col,
+.container-gm-header-2>.col {
+	align-content: center;
+}
+
+.container-gm-header-2 {
+	height: 132px;
+}
+
+.img-gm-header-2 {
+	width: 50%;
+}

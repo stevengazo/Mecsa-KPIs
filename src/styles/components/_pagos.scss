@@ -1,0 +1,127 @@
+// Pagos Dashboard Styles
+@use '../core/variables_pos' as *;
+
+.pagos-dashboard {
+    .kpi-card {
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .kpi-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+    }
+
+    .chart-card {
+        border-radius: 1rem;
+
+        .card-header {
+            background: transparent;
+            border-bottom: none;
+            padding: 1.5rem 1.5rem 0.5rem;
+
+            h6 {
+                font-weight: 700;
+                color: #1e293b;
+            }
+        }
+    }
+
+    .summary-section {
+        .section-card {
+            border-radius: 1rem;
+            height: 100%;
+
+            .card-header {
+                background: transparent;
+                border-bottom: 1px solid #f1f5f9;
+                padding: 1.25rem 1.5rem;
+
+                h6 {
+                    font-weight: 700;
+                    color: #1e293b;
+                    margin-bottom: 0;
+                }
+            }
+
+            .card-body {
+                padding: 1.25rem 1.5rem;
+            }
+        }
+    }
+
+    // List items refinement
+    .pago-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid #f8fafc;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            background-color: #f1f5f9;
+            color: $primary-color;
+        }
+
+        .pago-info {
+            .pago-title {
+                font-weight: 600;
+                color: #1e293b;
+                font-size: 0.95rem;
+            }
+
+            .pago-subtitle {
+                font-size: 0.8rem;
+                color: #64748b;
+            }
+        }
+
+        .pago-amount {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1rem;
+        }
+    }
+
+    // Status Badges
+    .badge-status-completed {
+        background-color: #dcfce7;
+        color: #15803d;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+    }
+
+    .badge-status-pending {
+        background-color: #fef9c3;
+        color: #a16207;
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+    }
+}

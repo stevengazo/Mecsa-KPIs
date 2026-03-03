@@ -1,0 +1,18 @@
+// Estilos específicos para la página de categorías POS
+
+@use '../core/variables_pos' as *;
+
+/* Search input - clean style */
+input#categoriesSearch {
+    background-color: #f8f9fa !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+input#categoriesSearch:focus {
+    background-color: #f8f9fa !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}

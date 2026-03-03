@@ -1,0 +1,30 @@
+@use '../core/variables_pos' as *;
+
+// Nosotros POS
+.hero-image-nosotros-gm {
+    width: 100%;
+    height: 300px;
+    background-image: url('../assets/nosotros-imagen.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.overlay-nosotros-gm {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-text-nosotros-gm {
+    color: white;
+    font-size: 3rem;
+    text-align: center;
+    margin: 0;
+}
