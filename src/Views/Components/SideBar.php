@@ -23,8 +23,8 @@ $current = $_SERVER['REQUEST_URI'];
 
         <a href="/main"
            class="flex items-center px-3 py-2 rounded-lg transition
-           <?= str_starts_with($current, '/main') ? 'bg-slate-700 text-white' : 'hover:bg-slate-800' ?>">
-            📊 <span class="ml-3">Dashboard</span>
+           <?= str_starts_with($current, '/reportes') ? 'bg-slate-700 text-white' : 'hover:bg-slate-800' ?>">
+            📊 <span class="ml-3">Reportes</span>
         </a>
 
         <a href="/reportes"
@@ -41,7 +41,7 @@ $current = $_SERVER['REQUEST_URI'];
 
     <!-- Bottom Section -->
     <div class="absolute bottom-6 left-4 right-4">
-        <a href="/logout"
+        <a href="/?logout=1"
            class="block text-center bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition">
             Cerrar sesión
         </a>
