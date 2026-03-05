@@ -89,6 +89,9 @@ switch ($uri) {
     case '/':
         View::render('login');
         break;
+    case '/test':
+        View::render('Test');
+        break;
 
     default:
         http_response_code(404);

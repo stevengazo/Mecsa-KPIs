@@ -30,7 +30,7 @@
                     </button>
 
                     <div class="text-sm text-gray-600">
-                        Bienvenido, <?= $_SESSION['user'] ?? 'Usuario'; ?>
+                        Bienvenido, <?= htmlspecialchars($_SESSION['user']['email'] ?? 'Usuario'); ?>
                     </div>
 
                 </div>

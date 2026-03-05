@@ -1,62 +1,78 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Services;
 
 use App\Config\SupabaseConfig;
-use Exception;
 
-final class SupabaseClient
+class SupabaseClient
 {
-    private SupabaseConfig $config;
+    private string $baseUrl;
+    private string $apiKey;
 
-    public function __construct(SupabaseConfig $config)
+    public function __construct(SupabaseConfig $config, bool $useServiceRole = false)
     {
-        $this->config = $config;
+        $this->baseUrl = $config->getRestUrl();
+        $this->apiKey = $useServiceRole
+            ? $config->getServiceRole()
+            : $config->getAnonKey();
     }
-    public function request(
-        string $method,
-        string $endpoint,
-        array $data = [],
-        bool $useServiceRole = false,
-        string $schema = 'public'
-    ): array {
 
-        $url = rtrim($this->config->getUrl(), '/') . '/rest/v1/' . $endpoint;
+    private function request(string $method, string $endpoint, array $data = [])
+    {
+        $ch = curl_init();
 
-        $key = $useServiceRole
-            ? $this->config->getServiceRole()
-            : $this->config->getAnonKey();
+        $url = $this->baseUrl . $endpoint;
 
-        $headers = [
-            "Content-Type: application/json",
-            "apikey: {$key}",
-            "Authorization: Bearer {$key}",
-            "Accept-Profile: {$schema}",
-            "Content-Profile: {$schema}"
-        ];
-
-        $ch = curl_init($url);
+        if ($method === 'GET' && !empty($data)) {
+            $url .= '?' . http_build_query($data);
+        }
 
         curl_setopt_array($ch, [
+            CURLOPT_URL => $url,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CUSTOMREQUEST => $method,
-            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_HTTPHEADER => [
+                "apikey: {$this->apiKey}",
+                "Authorization: Bearer {$this->apiKey}",
+                "Content-Type: application/json",
+                "Prefer: return=representation",
+                "Accept-Profile: KPIS",
+                "Content-Profile: KPIS"
+            ],
         ]);
 
-        if (!empty($data)) {
+        if (in_array($method, ['POST', 'PATCH', 'PUT']) && !empty($data)) {
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
         }
 
         $response = curl_exec($ch);
-
-        if ($response === false) {
-            throw new Exception(curl_error($ch));
-        }
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
         curl_close($ch);
 
-        return json_decode($response, true) ?? [];
+        return [
+            'status' => $httpCode,
+            'data' => json_decode($response, true)
+        ];
+    }
+
+    public function select(string $table, array $filters = [])
+    {
+        return $this->request('GET', $table, $filters);
+    }
+
+    public function insert(string $table, array $data)
+    {
+        return $this->request('POST', $table, $data);
+    }
+
+    public function update(string $table, array $data, string $filter)
+    {
+        return $this->request('PATCH', "{$table}?{$filter}", $data);
+    }
+
+    public function delete(string $table, string $filter)
+    {
+        return $this->request('DELETE', "{$table}?{$filter}");
     }
 }
