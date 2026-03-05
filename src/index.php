@@ -87,7 +87,7 @@ $uri = rtrim($uri, '/') ?: '/';
 switch ($uri) {
 
     case '/':
-        View::render('login');
+        View::render('login',[], 'anonLayout');
         break;
     case '/test':
         View::render('Test');
