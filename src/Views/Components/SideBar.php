@@ -9,7 +9,7 @@ $current = $_SERVER['REQUEST_URI'];
 
     <!-- Logo -->
     <div class="text-white text-xl font-semibold px-2">
-        Mi Sistema
+        Mecsa KPIS
     </div>
 
     <!-- Navigation -->

@@ -45,7 +45,7 @@ switch ($uri) {
     // PRIVATE
     case '/main':
         Auth::requireAuth();
-        View::render('Main');
+        View::render('Home');
         break;
 
     case '/Test':
