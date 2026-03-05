@@ -85,35 +85,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!-- HTML LOGIN -->
-<div class="flex items-center justify-center p-2 px-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+<div>
+    <div>
 
-        <div class="text-center mb-6">
-            <h2 class="text-2xl font-bold text-gray-800">Iniciar sesión</h2>
-            <p class="text-gray-500 text-sm mt-1">Accede al sistema de KPIs</p>
+        <div>
+            <h2>Iniciar sesión</h2>
+            <p>Accede al sistema de KPIs</p>
         </div>
 
         <?php if ($error): ?>
-            <div class="mb-4 p-3 rounded-lg bg-red-100 text-red-700 text-sm">
+            <div>
                 <?= htmlspecialchars($error) ?>
             </div>
         <?php endif; ?>
 
         <form method="post" class="space-y-4">
             <div>
-                <label class="block text-sm font-medium text-gray-700">Email</label>
-                <input type="email" name="email" required
-                    class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <label>Email</label>
+                <input type="email" name="email" required>
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700">Password</label>
-                <input type="password" name="password" required
-                    class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <label>Password</label>
+                <input type="password" name="password" required>
             </div>
 
-            <button type="submit"
-                class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-200">
+            <button type="submit">
                 Entrar
             </button>
         </form>

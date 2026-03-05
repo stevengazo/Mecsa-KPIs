@@ -28,12 +28,12 @@ if (!$user) {
     <title>Mi Perfil</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<body >
 
-<div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
-    <h1 class="text-2xl font-bold mb-4">Mi Perfil</h1>
+<div >
+    <h1 >Mi Perfil</h1>
 
-    <div class="space-y-3">
+    <div >
         <div>
             <strong>Nombre:</strong>
             <span><?= htmlspecialchars($user['user_metadata']['full_name'] ?? 'Sin nombre') ?></span>

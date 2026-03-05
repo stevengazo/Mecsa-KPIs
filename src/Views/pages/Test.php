@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../config/SupabaseConfig.php';
@@ -21,8 +22,8 @@ try {
     // SELECT * FROM KPIS.Pregunta
     $response = $client->select('Pregunta');
 
-    echo '<div class="p-6 font-sans">';
-    echo "<h1 class='text-2xl font-bold mb-4'>Sistema KPIs - Test Supabase</h1>";
+    echo '<div >';
+    echo "<h1 >Sistema KPIs - Test Supabase</h1>";
 
     echo "<p><strong>Status HTTP:</strong> {$response['status']}</p>";
 
@@ -40,8 +41,8 @@ try {
     echo "<div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>";
 
     foreach ($response['data'] as $row) {
-        echo "<div class='bg-white shadow-md rounded-lg p-4 border border-gray-200'>";
-        echo "<h4 class='font-bold text-lg mb-2'>{$row['titulo']}</h4>";
+        echo "<div >";
+        echo "<h4 '>{$row['titulo']}</h4>";
         echo "<p><strong>ID:</strong> {$row['id']}</p>";
         echo "<p><strong>Creado:</strong> {$row['created_at']}</p>";
         echo "<p><strong>Departamento:</strong> " . ($row['departamento_id'] ?: 'N/A') . "</p>";
@@ -56,8 +57,8 @@ try {
 
 } catch (Throwable $e) {
     http_response_code(500);
-    echo "<div class='bg-red-100 border border-red-400 p-4 rounded'>";
-    echo "<h1 class='font-bold text-red-700'>Error en Test Supabase</h1>";
+    echo "<div >";
+    echo "<h1 >Error en Test Supabase</h1>";
     echo "<pre>" . $e->getMessage() . "</pre>";
     echo "</div>";
 }
