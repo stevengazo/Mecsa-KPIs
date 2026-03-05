@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+<div class=" flex items-center justify-center p-2  px-4">
 
     <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
 
