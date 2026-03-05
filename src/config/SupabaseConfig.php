@@ -12,7 +12,7 @@ class SupabaseConfig
     {
         $this->url = rtrim(getenv('SUPABASE_URL'), '/');
         $this->anonKey = getenv('SUPABASE_ANON_KEY');
-        $this->serviceRole = getenv('SUPABASE_SERVICE_ROLE');
+        $this->serviceRole = getenv('SUPABASE_ANON_KEY');
     }
 
     public function getRestUrl(): string

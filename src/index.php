@@ -39,7 +39,7 @@ switch ($uri) {
         break;
 
     case '/test':
-        View::render('Test', [], 'anonLayout');
+        View::render('Test', [], 'testLayout');
         break;
 
     // PRIVATE
