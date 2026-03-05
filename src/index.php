@@ -1,5 +1,7 @@
 <?php
 
+
+
 /**
  * ------------------------------------------------------------
  * Front Controller / Router principal
@@ -38,9 +40,11 @@ session_start();
  */
 require_once __DIR__ . '/config/SupabaseConfig.php';
 require_once __DIR__ . '/services/SupabaseClient.php';
+require_once __DIR__  . '/core/View.php';
 
 use App\Config\SupabaseConfig;
 use App\Services\SupabaseClient;
+use App\Core\View;
 
 /**
  * ------------------------------------------------------------
@@ -72,16 +76,6 @@ $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
  */
 $uri = rtrim($uri, '/') ?: '/';
 
-/**
- * ------------------------------------------------------------
- * Función auxiliar para cargar vistas
- * ------------------------------------------------------------
- * @param string $file Nombre del archivo dentro de /pages
- */
-function view(string $file): void
-{
-    require __DIR__ . "/pages/{$file}.php";
-}
 
 /**
  * ------------------------------------------------------------
@@ -92,37 +86,11 @@ function view(string $file): void
  */
 switch ($uri) {
 
-    /**
-     * Ruta: /
-     * Vista: login.php
-     */
     case '/':
-        view('login');
+        View::render('login');
         break;
 
-    /**
-     * Ruta: /main
-     * Vista: main.php
-     */
-    case '/main':
-        view('main');
-        break;
-
-    /**
-     * Ruta: /logout
-     * Acción: redirección al login
-     * (Destrucción de sesión comentada temporalmente)
-     */
-    case '/logout':
-        // session_destroy(); // Activar cuando exista autenticación real
-        header('Location: /');
-        exit;
-
-    /**
-     * Ruta no definida
-     * Respuesta HTTP 404
-     */
     default:
         http_response_code(404);
-        view('ErrorPage');
+        View::render('ErrorPage');
 }
