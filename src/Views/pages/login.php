@@ -84,35 +84,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!-- HTML LOGIN -->
-<div>
-    <div>
+<div class="login-page w-100 h-100" >
+    <div class="login-sidebar">
+        <img src="../../assets/logo-GM.webp" class="brand-logo" alt="Logo">
+        <p class="brand-quote">"Excelencia técnica en cada solución industrial que entregamos."</p>
+    </div>
+    <div class="login-content">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Bienvenido</h2>
+                <p>Ingresa tus credenciales para continuar</p>
+            </div>
+            <?php if ($error): ?>
+                <div>
+                    <?= htmlspecialchars($error) ?>
+                </div>
+            <?php endif; ?>
 
-        <div>
-            <h2>Iniciar sesión</h2>
-            <p>Accede al sistema de KPIs</p>
+            <form method="post" class="space-y-4">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" name="email" class="form-control form-control-lg" placeholder="admin@grupomecsa.com" required>
+                </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-bold">Password</label>
+                    <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-gm-primary w-100 py-3 fw-bold">
+                    Entrar
+                </button>
+            </form>
         </div>
-
-        <?php if ($error): ?>
-            <div>
-                <?= htmlspecialchars($error) ?>
-            </div>
-        <?php endif; ?>
-
-        <form method="post" class="space-y-4">
-            <div>
-                <label>Email</label>
-                <input type="email" name="email" required>
-            </div>
-
-            <div>
-                <label>Password</label>
-                <input type="password" name="password" required>
-            </div>
-
-            <button type="submit">
-                Entrar
-            </button>
-        </form>
     </div>
 </div>
+

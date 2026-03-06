@@ -1,103 +1,163 @@
+<h1 class="mb-4 fw-bold">Configuración del Dashboard</h1>
 
-<h1 class="text-2xl font-bold mb-6">Configuración del Dashboard</h1>
+<!-- Tabs Bootstrap -->
+<ul class="nav nav-tabs mb-4" id="settingsTabs" role="tablist">
 
-<!-- Tabs -->
-<div class="mb-6 border-b border-gray-200">
-    <nav class="-mb-px flex space-x-4" aria-label="Tabs">
-        <button class="tab-button border-b-2 border-blue-600 text-blue-600 px-3 py-2 font-medium text-sm" data-tab="general">Ajustes Generales</button>
-        <button class="tab-button border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 px-3 py-2 font-medium text-sm" data-tab="kpis">KPIs Activos</button>
-    </nav>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active"
+                id="general-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#general"
+                type="button"
+                role="tab">
+            Ajustes Generales
+        </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link"
+                id="kpis-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#kpis"
+                type="button"
+                role="tab">
+            KPIs Activos
+        </button>
+    </li>
+
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content" id="settingsTabsContent">
+
+    <!-- AJUSTES GENERALES -->
+    <div class="tab-pane fade show active"
+         id="general"
+         role="tabpanel"
+         aria-labelledby="general-tab">
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h5 class="card-title mb-4">Ajustes Generales</h5>
+
+                <div class="row g-3 align-items-center mb-3">
+
+                    <div class="col-auto">
+                        <label for="themeSelect" class="col-form-label">
+                            Tema del Dashboard
+                        </label>
+                    </div>
+
+                    <div class="col-auto">
+                        <select id="themeSelect" class="form-select">
+                            <option value="light">Claro</option>
+                            <option value="dark">Oscuro</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="row g-3 align-items-center mb-4">
+
+                    <div class="col-auto">
+                        <label for="refreshInterval" class="col-form-label">
+                            Intervalo actualización (seg)
+                        </label>
+                    </div>
+
+                    <div class="col-auto">
+                        <input type="number"
+                               id="refreshInterval"
+                               class="form-control"
+                               value="60"
+                               min="10">
+                    </div>
+
+                </div>
+
+                <button id="saveSettingsBtn" class="btn btn-success">
+                    <i class="fa-solid fa-floppy-disk me-2"></i>
+                    Guardar Configuración
+                </button>
+
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- KPIs ACTIVOS -->
+    <div class="tab-pane fade"
+         id="kpis"
+         role="tabpanel"
+         aria-labelledby="kpis-tab">
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h5 class="card-title mb-4">KPIs Activos</h5>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <?php
+                    $defaultKPIs = ['ventas','clientes','tickets','ingresos'];
+                    foreach($defaultKPIs as $kpi):
+                        $checked = in_array($kpi, $activeKPIs ?? $defaultKPIs) ? 'checked' : '';
+                    ?>
+
+                        <div class="form-check border rounded p-2">
+
+                            <input class="form-check-input kpiToggle"
+                                   type="checkbox"
+                                   value="<?= $kpi ?>"
+                                   id="kpi-<?= $kpi ?>"
+                                   <?= $checked ?>>
+
+                            <label class="form-check-label"
+                                   for="kpi-<?= $kpi ?>">
+                                <?= ucfirst($kpi) ?>
+                            </label>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
 </div>
 
-<!-- Contenido de Tabs -->
-<div id="tabContents">
-
-    <!-- Ajustes Generales -->
-    <section class="tab-content bg-white shadow-md rounded-lg p-6 border border-gray-200 mb-6" data-tab="general">
-        <h2 class="text-lg font-semibold mb-4">Ajustes Generales</h2>
-        <div class="flex flex-col gap-4">
-            <div class="flex items-center gap-4">
-                <label for="themeSelect" class="w-32">Tema del Dashboard:</label>
-                <select id="themeSelect" class="border p-2 rounded w-48">
-                    <option value="light">Claro</option>
-                    <option value="dark">Oscuro</option>
-                </select>
-            </div>
-            <div class="flex items-center gap-4">
-                <label for="refreshInterval" class="w-32">Intervalo de actualización (seg):</label>
-                <input type="number" id="refreshInterval" class="border p-2 rounded w-20" value="60" min="10">
-            </div>
-            <button id="saveSettingsBtn" class="px-4 py-2 bg-green-600 text-white rounded shadow hover:bg-green-700 transition w-48">
-                💾 Guardar Configuración
-            </button>
-        </div>
-    </section>
-
-    <!-- KPIs Activos -->
-    <section class="tab-content hidden bg-white shadow-md rounded-lg p-6 border border-gray-200 mb-6" data-tab="kpis">
-        <h2 class="text-lg font-semibold mb-4">KPIs Activos</h2>
-        <div class="flex flex-wrap gap-4">
-            <?php
-            $defaultKPIs = ['ventas','clientes','tickets','ingresos'];
-            foreach($defaultKPIs as $kpi):
-                $checked = in_array($kpi, $activeKPIs ?? $defaultKPIs) ? 'checked' : '';
-            ?>
-                <label class="flex items-center gap-2 border p-2 rounded cursor-pointer hover:bg-gray-50">
-                    <input type="checkbox" class="kpiToggle" value="<?= $kpi ?>" <?= $checked ?>>
-                    <?= ucfirst($kpi) ?>
-                </label>
-            <?php endforeach; ?>
-        </div>
-    </section>
-
-</div>
 
 <script>
-    // ===============================
-    // Interactividad de Tabs
-    // ===============================
-    const tabs = document.querySelectorAll('.tab-button');
-    const tabContents = document.querySelectorAll('.tab-content');
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const target = tab.getAttribute('data-tab');
+document.getElementById('saveSettingsBtn').addEventListener('click', () => {
 
-            // Activar la tab seleccionada
-            tabs.forEach(t => t.classList.remove('border-blue-600','text-blue-600'));
-            tabs.forEach(t => t.classList.add('border-transparent','text-gray-500'));
-            tab.classList.add('border-blue-600','text-blue-600');
-            tab.classList.remove('border-transparent','text-gray-500');
+    const theme = document.getElementById('themeSelect').value;
+    const interval = document.getElementById('refreshInterval').value;
 
-            // Mostrar contenido correspondiente
-            tabContents.forEach(c => {
-                if(c.getAttribute('data-tab') === target){
-                    c.classList.remove('hidden');
-                } else {
-                    c.classList.add('hidden');
-                }
-            });
-        });
-    });
+    const activeKPIs = Array
+        .from(document.querySelectorAll('.kpiToggle:checked'))
+        .map(i => i.value);
 
-    // ===============================
-    // Configuración y KPIs
-    // ===============================
-    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-        const theme = document.getElementById('themeSelect').value;
-        const interval = document.getElementById('refreshInterval').value;
-        const activeKPIs = Array.from(document.querySelectorAll('.kpiToggle:checked')).map(i => i.value);
+    console.log('Guardando Settings:', { theme, interval, activeKPIs });
 
-        console.log('Guardando Settings:', { theme, interval, activeKPIs });
-        alert('Configuración guardada correctamente (simulado)');
-        // Aquí podrías hacer fetch/ajax a tu API para guardar en Supabase
-    });
+    alert('Configuración guardada correctamente (simulado)');
 
-    document.getElementById('themeSelect').addEventListener('change', (e) => {
-        if(e.target.value === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    });
+});
+
+document.getElementById('themeSelect').addEventListener('change', (e) => {
+
+    if(e.target.value === 'dark'){
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+
+});
+
 </script>

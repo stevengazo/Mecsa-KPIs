@@ -1,0 +1,297 @@
+// ==========================================
+// ✨ Plataforma Design System (Doc-Only Styles)
+// ==========================================
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+// Variables Locales para la Web de Doc
+$pl-primary: #0064A5;
+$pl-secondary: #7d7d7d;
+$pl-dark: #1a1a1a;
+$pl-light: #f8f9fa;
+$pl-white: #ffffff;
+$pl-glass: rgba(255, 255, 255, 0.82);
+$pl-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+$pl-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+body {
+  background: radial-gradient(circle at top right, #fdfdff, #f8fafd);
+  font-family: 'Outfit', sans-serif;
+  color: #444;
+  min-height: 100vh;
+  margin: 0;
+}
+
+// Ocultar header antiguo ya que el logo está en el sidebar
+.header {
+  display: none !important;
+}
+
+// =========================
+// 🧭 Sidebar Premium (Fixed)
+// =========================
+
+#sidebar-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  padding: 2.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.02);
+  z-index: 1000;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba($pl-primary, 0.1);
+    border-radius: 10px;
+  }
+
+  ul {
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .li-gm {
+    list-style: none;
+    margin-bottom: 0.5rem;
+
+    .nav-link-gm {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 14px;
+      color: #555;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: $pl-transition;
+
+      i {
+        font-size: 1.2rem;
+        color: $pl-primary;
+        transition: $pl-transition;
+        width: 20px;
+        text-align: center;
+      }
+
+      &:hover {
+        background: rgba($pl-primary, 0.08);
+        color: $pl-primary;
+        transform: translateX(6px);
+      }
+
+      &.active {
+        background: $pl-primary;
+        color: white;
+        box-shadow: 0 8px 20px rgba($pl-primary, 0.25);
+
+        i {
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+// =========================
+// 📐 Layout & Utilities
+// =========================
+
+.doc-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.doc-content {
+  flex-grow: 1;
+  margin-left: 280px; // IMPORTANTE: Espacio para el sidebar fijo
+  width: calc(100% - 280px);
+  padding: 4rem 5rem;
+  max-width: 1400px;
+  position: relative;
+
+  @media (max-width: 992px) {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 2rem;
+  }
+}
+
+.sidebar-logo {
+  padding: 0 0 2rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  text-align: center;
+
+  img {
+    height: 40px;
+    max-width: 180px;
+  }
+}
+
+// =========================
+// 🎴 Documentación Cards
+// =========================
+
+.doc-section-card {
+  background: white;
+  border-radius: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.01),
+    0 20px 60px rgba(0, 64, 165, 0.03);
+  padding: 3.5rem;
+  margin-bottom: 3.5rem;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.04),
+      0 40px 100px rgba(0, 64, 165, 0.06);
+  }
+}
+
+.transition-base {
+  transition: all 0.3s ease;
+}
+
+.shadow-hover:hover {
+  box-shadow: 0 15px 45px rgba(0, 64, 165, 0.08) !important;
+}
+
+.card-body.text-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Estilizar los pre para la documentación
+pre {
+  background: #1e2124;
+  color: #e5e9ef;
+  padding: 30px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  position: relative;
+  box-shadow: inset 0 2px 15px rgba(0, 0, 0, 0.3);
+  margin: 2rem 0;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  &::before {
+    content: "SOURCE CODE";
+    position: absolute;
+    top: 0;
+    right: 30px;
+    background: $pl-primary;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 0 0 8px 8px;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Botones de copia premium
+.copy-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  transition: $pl-transition;
+  border: 1px solid #e9ecef;
+
+  &:hover {
+    background: $pl-primary;
+    color: white !important;
+    border-color: $pl-primary;
+    transform: translateY(-2px);
+  }
+}
+
+// Contenedores de ejemplo
+.example-source {
+  background: #ffffff;
+  border: 1px solid #f1f3f5;
+  border-radius: 18px;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+// =========================
+// 🏷️ Typography (Internal Doc)
+// =========================
+
+.h1-gm {
+  font-weight: 800;
+  color: $pl-dark;
+  letter-spacing: -1.5px;
+  margin-bottom: 1.5rem;
+}
+
+.h2-gm {
+  font-weight: 700;
+  color: $pl-dark;
+  letter-spacing: -0.5px;
+  margin-bottom: 2rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 4px;
+    background: $pl-primary;
+    border-radius: 2px;
+  }
+}
+
+.p-gm {
+  color: #6b7280;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+// Navegación Activa (JS Helper Class)
+.nav-link-gm.active-gm {
+  background: $pl-primary !important;
+  color: white !important;
+  box-shadow: 0 8px 20px rgba($pl-primary, 0.25);
+
+  i {
+    color: white !important;
+  }
+}
+
+.copy-badge-temp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #198754;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}

@@ -3,53 +3,65 @@ $current = $_SERVER['REQUEST_URI'];
 ?>
 
 <!-- Sidebar -->
-<nav id="sidebar" class="d-md-block bg-dark sidebar collapse">
+<nav id="sidebar" class="bg-dark text-white p-3 d-flex flex-column" style="width:260px; height:100vh;">
 
-    <div class="position-sticky pt-3">
-
-        <!-- Logo -->
-        <div class="text-center mb-4">
-            <a href="/" class="text-white text-decoration-none fw-bold fs-5">
-                Mecsa KPIS
-            </a>
-        </div>
-
-        <hr class="text-secondary">
-
-        <!-- Navigation -->
-        <ul class="nav flex-column">
-
-            <li class="nav-item">
-                <a class="nav-link text-white <?= $current === '/' ? 'active fw-bold' : '' ?>" href="/">
-                    Inicio
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link text-white <?= strpos($current, '/reportes') === 0 ? 'active fw-bold' : '' ?>" href="/reportes">
-                    Reportes
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link text-white <?= strpos($current, '/configuracion') === 0 ? 'active fw-bold' : '' ?>" href="/configuracion">
-                    Configuración
-                </a>
-            </li>
-
-        </ul>
-
-        <hr class="text-secondary">
-
-        <!-- Bottom -->
-        <ul class="nav flex-column mt-auto">
-            <li class="nav-item">
-                <a class="nav-link text-danger" href="/?logout=1">
-                    Cerrar sesión
-                </a>
-            </li>
-        </ul>
-
+    <!-- Logo -->
+    <div class="text-center mb-4">
+        <a href="/" class="d-inline-block">
+            <img src="/assets/logo-GM.webp"
+                class="img-fluid"
+                style="max-height:60px;"
+                alt="Mecsa KPIS">
+        </a>
     </div>
+
+    <hr class="text-secondary">
+
+    <!-- Navigation -->
+    <ul class="nav nav-pills flex-column mb-auto list-unstyled">
+
+        <li class="nav-item">
+            <a class="nav-link text-white <?= $current == '/' ? 'active' : '' ?>" href="/">
+                <i class="fa-solid fa-house me-2"></i>
+                Inicio
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white <?= strpos($current, '/reportes') === 0 ? 'active' : '' ?>" href="/reportes">
+                <i class="fa-solid fa-chart-line me-2"></i>
+                Reportes
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white <?= strpos($current, '/usuarios') === 0 ? 'active' : '' ?>" href="/usuarios">
+                <i class="fa-user me-2"></i>
+                Usuarios
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white <?= strpos($current, '/configuracion') === 0 ? 'active' : '' ?>" href="/configuracion">
+                <i class="fa-solid fa-gear me-2"></i>
+                Configuración
+            </a>
+        </li>
+
+
+
+    </ul>
+
+    <hr class="text-secondary">
+
+    <!-- Bottom -->
+    <ul class="nav flex-column list-unstyled mt-auto">
+        <li class="nav-item">
+            <a class="nav-link bg-danger text-white rounded " href="/?logout=1">
+                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                Cerrar sesión
+            </a>
+        </li>
+    </ul>
 
 </nav>

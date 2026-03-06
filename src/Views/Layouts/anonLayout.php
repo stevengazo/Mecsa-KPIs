@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Layout anónimo
  * - Para login y páginas públicas
@@ -23,36 +24,20 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
     <!-- Main CSS -->
-    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="../../styles/main.css">
 </head>
 
 <body>
 
-<main class="d-flex justify-content-center align-items-center">
-    <!-- Card principal -->
-    <div class="card-login animate__animated animate__fadeIn">
-        <!-- Logo / Título -->
-        <div class="mb-4">
-            <h1 class="h3 mb-2"><?= $pageTitle ?? 'Sistema KPIs' ?></h1>
-            <?php if (!empty($pageSubtitle)): ?>
-                <p class="text-muted"><?= htmlspecialchars($pageSubtitle) ?></p>
-            <?php endif; ?>
-        </div>
+    <!-- Contenido dinámico -->
+    <?= $content ?>
 
-        <!-- Contenido dinámico -->
-        <?= $content ?>
 
-        <!-- Footer -->
-        <div class="mt-4 text-muted small">
-            © <?= date('Y') ?> Sistema KPIs · Todos los derechos reservados
-        </div>
-    </div>
-</main>
-
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-<?= \App\Core\View::section('scripts') ?>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <?= \App\Core\View::section('scripts') ?>
 
 </body>
+
 </html>
