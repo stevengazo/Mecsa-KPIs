@@ -18,29 +18,49 @@ class View
         $viewPath = __DIR__ . "/../views/pages/{$view}.php";
 
         // ==============================
-        // Si la vista no existe
+        // Render de la vista con captura de errores
         // ==============================
-        if (!file_exists($viewPath)) {
 
-            $content = "
+        ob_start();
+
+        try {
+
+            if (!file_exists($viewPath)) {
+
+                echo "
+                    <div style='padding:40px;font-family:Arial'>
+                        <h1 style='color:red'>Error de Vista</h1>
+                        <p>La vista <strong>{$view}</strong> no fue encontrada.</p>
+                        <p>Ruta buscada:</p>
+                        <code>{$viewPath}</code>
+                    </div>
+                ";
+
+            } else {
+
+                require $viewPath;
+
+            }
+
+        } catch (\Throwable $e) {
+
+            echo "
                 <div style='padding:40px;font-family:Arial'>
-                    <h1 style='color:red'>Error de Vista</h1>
-                    <p>La vista <strong>{$view}</strong> no fue encontrada.</p>
-                    <p>Ruta buscada:</p>
-                    <code>{$viewPath}</code>
+                    <h1 style='color:red'>Error en la Vista</h1>
+                    <p><strong>Mensaje:</strong> {$e->getMessage()}</p>
+                    <p><strong>Archivo:</strong> {$e->getFile()}</p>
+                    <p><strong>Línea:</strong> {$e->getLine()}</p>
                 </div>
             ";
 
-        } else {
-
-            ob_start();
-            require $viewPath;
-            $content = ob_get_clean();
         }
+
+        $content = ob_get_clean();
 
         // ==============================
         // Sin layout
         // ==============================
+
         if ($layout === null) {
             echo $content;
             return;
@@ -51,7 +71,9 @@ class View
         // ==============================
         // Si el layout no existe
         // ==============================
+
         if (!file_exists($layoutPath)) {
+
             echo "
                 <div style='padding:40px;font-family:Arial'>
                     <h1 style='color:red'>Error de Layout</h1>
@@ -61,6 +83,7 @@ class View
                 <hr>
                 {$content}
             ";
+
             return;
         }
 

@@ -1,3 +1,4 @@
+
 <h1 class="mb-4 fw-bold">Configuración del Dashboard</h1>
 
 <!-- Tabs Bootstrap -->

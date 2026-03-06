@@ -22,6 +22,9 @@ try {
     // SELECT * FROM KPIS.Pregunta
     $response = $client->select('Pregunta');
 
+    
+
+
     echo '<div >';
     echo "<h1 >Sistema KPIs - Test Supabase</h1>";
 
