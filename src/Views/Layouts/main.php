@@ -15,6 +15,8 @@
     <!-- Main CSS -->
     <link rel="stylesheet" href="/styles/main.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body class="bg-light overflow-hidden">

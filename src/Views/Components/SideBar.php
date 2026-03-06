@@ -41,6 +41,13 @@ $current = $_SERVER['REQUEST_URI'];
             </a>
         </li>
 
+                <li class="nav-item">
+            <a class="nav-link text-white <?= strpos($current, '/reportes') === 0 ? 'active' : '' ?>" href="/KPIS">
+                <i class="fa-solid fa-chart-line me-2"></i>
+                KPIS
+            </a>
+        </li>
+
         <li class="nav-item">
             <a class="nav-link text-white <?= strpos($current, '/configuracion') === 0 ? 'active' : '' ?>" href="/configuracion">
                 <i class="fa-solid fa-gear me-2"></i>

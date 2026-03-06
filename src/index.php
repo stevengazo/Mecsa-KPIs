@@ -58,6 +58,12 @@ switch ($uri) {
         View::render('Settings');
         break;
 
+
+    case '/kpis':
+        Auth::requireAuth();
+        View::render('KPIS');
+        break;
+
     case '/reportes':
         Auth::requireAuth();
         View::render('Reports');
