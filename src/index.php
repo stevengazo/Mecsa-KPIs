@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 // Inicia sesión solo si no hay una activa
@@ -62,6 +63,11 @@ switch ($uri) {
     case '/kpis':
         Auth::requireAuth();
         View::render('KPIS');
+        break;
+
+    case '/usuarios':
+        Auth::requireAuth();
+        View::render('Users');
         break;
 
     case '/reportes':

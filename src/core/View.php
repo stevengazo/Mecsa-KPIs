@@ -17,25 +17,51 @@ class View
 
         $viewPath = __DIR__ . "/../views/pages/{$view}.php";
 
-
-
+        // ==============================
+        // Si la vista no existe
+        // ==============================
         if (!file_exists($viewPath)) {
-            throw new \Exception("Vista {$view} no encontrada.");
+
+            $content = "
+                <div style='padding:40px;font-family:Arial'>
+                    <h1 style='color:red'>Error de Vista</h1>
+                    <p>La vista <strong>{$view}</strong> no fue encontrada.</p>
+                    <p>Ruta buscada:</p>
+                    <code>{$viewPath}</code>
+                </div>
+            ";
+
+        } else {
+
+            ob_start();
+            require $viewPath;
+            $content = ob_get_clean();
         }
 
-        ob_start();
-        require $viewPath;
-        $content = ob_get_clean();
-
+        // ==============================
+        // Sin layout
+        // ==============================
         if ($layout === null) {
             echo $content;
             return;
         }
- 
+
         $layoutPath = __DIR__ . "/../views/layouts/{$layout}.php";
 
+        // ==============================
+        // Si el layout no existe
+        // ==============================
         if (!file_exists($layoutPath)) {
-            throw new \Exception("Layout {$layout} no encontrado.");
+            echo "
+                <div style='padding:40px;font-family:Arial'>
+                    <h1 style='color:red'>Error de Layout</h1>
+                    <p>El layout <strong>{$layout}</strong> no fue encontrado.</p>
+                    <code>{$layoutPath}</code>
+                </div>
+                <hr>
+                {$content}
+            ";
+            return;
         }
 
         require $layoutPath;
