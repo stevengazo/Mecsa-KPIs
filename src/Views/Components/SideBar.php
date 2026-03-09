@@ -3,7 +3,7 @@ $current = $_SERVER['REQUEST_URI'];
 ?>
 
 <!-- Sidebar -->
-<nav id="sidebar" class=" sidebar-gm " style="width:260px; height:100vh;">
+<nav id="sidebar" class="sidebar-gm" style="width:260px; height:100vh;">
     <!-- Logo -->
     <div class="sidebar-logo">
         <a href="/" class="d-inline-block">

@@ -43,7 +43,7 @@ function renderAddObjetive(): void
 <div class="d-flex justify-content-end mb-3">
 
     <button
-        class="btn btn-primary"
+        class="btn btn-gm-primary"
         data-bs-toggle="modal"
         data-bs-target="#modalNuevoObjetivo">
 
