@@ -156,6 +156,31 @@ body {
   color: #ffffff;
 }
 
+.sidebar-gm {
+    width: 270px;
+    min-width: 270px;
+    max-width: 270px;
+    min-height: 100vh;
+    height: auto;
+    background: #013483;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transition: all .3s ease;
+}
+
+.sidebar-logo {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid hsla(0, 0%, 100%, .1);
+    height: auto;
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
 .btn-gm-outline-light {
   background-color: transparent;
   color: #f8f9fa;
