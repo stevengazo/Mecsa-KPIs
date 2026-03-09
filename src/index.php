@@ -2,10 +2,35 @@
 
 declare(strict_types=1);
 
-// Inicia sesión solo si no hay una activa
+/*
+|--------------------------------------------------------------------------
+| DEBUG MODE
+|--------------------------------------------------------------------------
+*/
+
+define('APP_DEBUG', true);
+
+if (APP_DEBUG) {
+    ini_set('display_errors', '1');
+    ini_set('display_startup_errors', '1');
+    error_reporting(E_ALL);
+}
+
+/*
+|--------------------------------------------------------------------------
+| SESSION
+|--------------------------------------------------------------------------
+*/
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+/*
+|--------------------------------------------------------------------------
+| DEPENDENCIAS
+|--------------------------------------------------------------------------
+*/
 
 require_once __DIR__ . '/core/View.php';
 require_once __DIR__ . '/core/Auth.php';
@@ -17,20 +42,40 @@ use App\Core\Auth;
 use App\Config\SupabaseConfig;
 use App\Services\SupabaseClient;
 
-// Logout centralizado
+/*
+|--------------------------------------------------------------------------
+| LOGOUT
+|--------------------------------------------------------------------------
+*/
+
 if (isset($_GET['logout'])) {
     Auth::logout();
 }
 
-// Servicios
+/*
+|--------------------------------------------------------------------------
+| SERVICIOS
+|--------------------------------------------------------------------------
+*/
+
 $config = new SupabaseConfig();
 $supabase = new SupabaseClient($config);
 
-// URI
+/*
+|--------------------------------------------------------------------------
+| URI
+|--------------------------------------------------------------------------
+*/
+
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = rtrim($uri, '/') ?: '/';
 
-// Router
+/*
+|--------------------------------------------------------------------------
+| ROUTER
+|--------------------------------------------------------------------------
+*/
+
 switch ($uri) {
 
     // PUBLIC
@@ -59,7 +104,6 @@ switch ($uri) {
         View::render('Settings');
         break;
 
-
     case '/kpis':
         Auth::requireAuth();
         View::render('KPIS');
@@ -74,7 +118,6 @@ switch ($uri) {
         Auth::requireAuth();
         View::render('Reports');
         break;
-
 
     case '/mi-perfil':
         Auth::requireAuth();

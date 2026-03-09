@@ -7,6 +7,9 @@ use App\Config\SupabaseConfig;
 use App\Services\SupabaseClient;
 
 
+/**
+ * Maneja el guardado del objetivo
+ */
 function handleAddObjetive(): void
 {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['crear_objetivo'])) {
@@ -24,8 +27,9 @@ function handleAddObjetive(): void
 
             $client->insert('Objetivo', $data);
 
-            header("Location: /configuracion");
-            exit;
+
+          //  header("Location: /configuracion");
+          //  exit;
 
         } catch (\Throwable $th) {
 
@@ -36,105 +40,138 @@ function handleAddObjetive(): void
 }
 
 
+/**
+ * Renderiza botón + modal
+ */
 function renderAddObjetive(): void
 {
 ?>
 
-<div class="d-flex justify-content-end mb-3">
+<button 
+class="btn btn-primary"
+data-bs-toggle="modal"
+data-bs-target="#modalObjetivo">
 
-    <button
-        class="btn btn-gm-primary"
-        data-bs-toggle="modal"
-        data-bs-target="#modalNuevoObjetivo">
+<i class="fas fa-plus me-2"></i>
+Nuevo Objetivo
 
-        + Nuevo Objetivo
-
-    </button>
-
-</div>
+</button>
 
 
-<div class="modal fade" id="modalNuevoObjetivo" tabindex="-1">
+<div class="modal fade" id="modalObjetivo" tabindex="-1">
 
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
 
         <div class="modal-content">
 
-            <form method="POST">
+            <!-- HEADER -->
+            <div class="modal-header">
 
-                <div class="modal-header">
+                <h5 class="modal-title">
+                    Nuevo Objetivo
+                </h5>
 
-                    <h5 class="modal-title">Crear Objetivo</h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
 
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                    </button>
-
-                </div>
+            </div>
 
 
-                <div class="modal-body">
+            <!-- BODY -->
+            <div class="modal-body">
 
-                    <div class="mb-3">
+                <form method="POST" id="objetivoForm">
 
-                        <label class="form-label">Título</label>
+                    <div class="row g-3">
 
-                        <input
-                            type="text"
-                            name="titulo"
-                            class="form-control"
-                            required>
+                        <div class="col-12">
+
+                            <div class="form-floating">
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="titulo"
+                                    placeholder="Título"
+                                    required>
+
+                                <label>
+                                    Título *
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <div class="form-floating">
+
+                                <textarea
+                                    class="form-control"
+                                    name="descripcion"
+                                    style="height:120px"></textarea>
+
+                                <label>
+                                    Descripción
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <div class="form-floating">
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="categoria">
+
+                                <label>
+                                    Categoría
+                                </label>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
+                </form>
 
-                    <div class="mb-3">
-
-                        <label class="form-label">Descripción</label>
-
-                        <textarea
-                            name="descripcion"
-                            class="form-control">
-                        </textarea>
-
-                    </div>
+            </div>
 
 
-                    <div class="mb-3">
+            <!-- FOOTER -->
+            <div class="modal-footer">
 
-                        <label class="form-label">Categoría</label>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
 
-                        <input
-                            type="text"
-                            name="categoria"
-                            class="form-control">
+                    Cancelar
 
-                    </div>
+                </button>
 
-                </div>
+                <button
+                    type="submit"
+                    form="objetivoForm"
+                    name="crear_objetivo"
+                    class="btn btn-success">
 
+                    Guardar Objetivo
 
-                <div class="modal-footer">
+                </button>
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                        Cancelar
-                    </button>
-
-                    <button
-                        type="submit"
-                        name="crear_objetivo"
-                        class="btn btn-success">
-                        Guardar
-                    </button>
-
-                </div>
-
-            </form>
+            </div>
 
         </div>
 
