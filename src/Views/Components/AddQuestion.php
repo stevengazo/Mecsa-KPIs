@@ -66,7 +66,7 @@ function renderAddQuestion(): void
 <div class="d-flex justify-content-end mb-3">
 
     <button
-        class="btn btn-gm-primary"
+        class="btn btn-gm-primary rounded-pill px-4 fw-bold shadow-sm"
         data-bs-toggle="modal"
         data-bs-target="#modalNuevaPregunta">
 

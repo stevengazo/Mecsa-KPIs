@@ -24,7 +24,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
     <!-- Main CSS -->
-    <link rel="stylesheet" href="../../styles/main.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/styles/main.min.css">
+    <link rel="stylesheet" href="/styles/main-proyectos.min.css">
 </head>
 
 <body>

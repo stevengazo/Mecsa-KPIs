@@ -84,12 +84,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="login-page w-100 h-100" >
-    <div class="login-sidebar">
+<div class="login-container" >
+
+    <div class="brand-section">
         <img src="../../assets/logo-GM.webp" class="brand-logo" alt="Logo">
         <p class="brand-quote">"Excelencia técnica en cada solución industrial que entregamos."</p>
     </div>
-    <div class="login-content">
+    <div class="login-section">
         <div class="login-card">
             <div class="login-header">
                 <h2>Bienvenido</h2>
@@ -112,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" name="password" class="form-control form-control-lg" placeholder="••••••••" required>
                 </div>
 
-                <button type="submit" class="btn btn-gm-primary w-100 py-3 fw-bold">
+                <button type="submit" class="btn btn-gm-primary rounded-pill px-4 fw-bold shadow-sm">
                     Entrar
                 </button>
             </form>

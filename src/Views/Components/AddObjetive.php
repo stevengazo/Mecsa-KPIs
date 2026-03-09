@@ -48,7 +48,7 @@ function renderAddObjetive(): void
 ?>
 
 <button 
-class="btn btn-primary"
+class="btn btn-gm-primary rounded-pill px-4 fw-bold shadow-sm"
 data-bs-toggle="modal"
 data-bs-target="#modalObjetivo">
 

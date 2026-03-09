@@ -51,7 +51,7 @@
 
                         <div class="col-md-2">
                             <label class="form-label d-block">&nbsp;</label>
-                            <button class="btn btn-gm-primary w-100" id="btnAplicar" onclick="aplicarFiltros()">
+                            <button class="btn btn-gm-primary rounded-pill px-4 fw-bold shadow-sm" id="btnAplicar" onclick="aplicarFiltros()">
                                 <i class="fas fa-sync-alt me-2" id="btnIcon"></i>
                                 <span class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner" role="status"></span>
                                 Aplicar
