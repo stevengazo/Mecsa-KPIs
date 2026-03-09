@@ -1,4 +1,6 @@
 <?php
+
+
 // Se espera un arreglo como:
 // $empleados = [
 //     ["nombre" => "Juan Perez"],

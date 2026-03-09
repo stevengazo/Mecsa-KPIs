@@ -34,12 +34,27 @@
         <div class="flex-grow-1 d-flex flex-column">
 
             <!-- TOPBAR -->
-            <header class="d-flex justify-content-between align-items-center py-3 border-bottom bg-white shadow-sm px-4">
-                <div class="fw-semibold">
-                    Bienvenido,
-                    <?= htmlspecialchars($_SESSION['user']['email'] ?? 'Usuario'); ?>
+            <nav class="navbar navbar-expand gm-navbar-top px-4 py-2 sticky-top">
+                <div class="container-fluid p-0">
+                    <div class="d-flex align-items-center">
+                        <button id="sidebarToggle" class="btn btn-link text-white p-0 me-3" style="font-size:1.5rem;">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <span class="fw-bold text-white mb-0" style="font-size:1.1rem;">
+                            KPIS <small class="opacity-50" style="font-size:0.65rem;">V1.1</small>
+                        </span>
+                    </div>
+                    <div class="ms-auto d-flex align-items-center gap-3">
+                        <div class="gm-user-info-premium text-white d-flex align-items-center gap-3">
+                            <div class="text-end d-none d-sm-block">
+                                <div class="fw-semibold lh-1" style="font-size:0.9rem;">Steven</div>
+                                <div class="opacity-60" style="font-size:0.7rem;text-transform:uppercase;">ADMINISTRADOR</div>
+                            </div>
+                            <div class="user-avatar-gm">S</div>
+                        </div>
+                    </div>
                 </div>
-            </header>
+            </nav>
 
             <!-- MAIN SCROLL -->
             <main class="flex-grow-1 overflow-auto p-4 bg-light">

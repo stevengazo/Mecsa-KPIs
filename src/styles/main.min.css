@@ -258,49 +258,67 @@ li.list-group-item.active {
 }
 
 .brand-section {
-    flex: 1;
-    background: linear-gradient(135deg, #013483 0%, #013483 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    color: #fff;
-    padding: 2rem;
-    text-align: center;
+  flex: 1;
+  background: linear-gradient(135deg, #013483 0%, #013483 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  padding: 2rem;
+  text-align: center;
 }
 
 .login-section {
-    width: 550px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem;
-    position: relative;
-    box-shadow: -10px 0 25px rgba(0, 0, 0, .05);
+  width: 550px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  position: relative;
+  box-shadow: -10px 0 25px rgba(0, 0, 0, 0.05);
 }
 
+
+.gm-navbar-top {
+    background: #013483;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.user-avatar-gm {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+    transition: all 0.2s;
+}
+.user-avatar-gm:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+
 .login-container {
-    height: 100vh;
-    display: flex;
-    flex-direction: row;
-    width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
 }
 
 .brand-section {
-    flex: 1;
-    background: linear-gradient(135deg, #013483 0%, #013483 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    color: #fff;
-    padding: 2rem;
-    text-align: center;
+  flex: 1;
+  background: linear-gradient(135deg, #013483 0%, #013483 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  padding: 2rem;
+  text-align: center;
 }
 .fade-card {
   opacity: 0;
