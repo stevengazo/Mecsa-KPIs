@@ -10,11 +10,11 @@ function renderQuestionsTable(array $questions): void
     }
 ?>
 
-<div class="table-responsive">
+<div class="table-gm-container shadow-none border-0">
 
-    <table class="table table-hover align-middle">
+    <table class="table table-striped table-bordered align-middle">
 
-        <thead class="table-light">
+        <thead class="colors-gm-primary text-white">
             <tr>
                 <th>#</th>
                 <th>Pregunta</th>

@@ -47,10 +47,10 @@ $objetives = GetDataObjetives();
 $Questions = GetDataQuestion();
 ?>
 
-<div>
+<div class="container-fluid py-3">
 
     <!-- TABS PRINCIPALES -->
-    <ul class="nav nav-tabs mb-4" id="mainTabs">
+    <ul class="nav nav-tabs mb-4">
 
         <li class="nav-item">
             <button class="nav-link active"
@@ -78,82 +78,97 @@ $Questions = GetDataQuestion();
 
     </ul>
 
-    <!-- TABS -->
+
     <div class="tab-content">
 
         <!-- TAB OBJETIVOS -->
         <div class="tab-pane fade show active" id="objetivosTab">
 
-            <div class="mb-3">
+            <!-- CONTROLES SUPERIORES -->
+            <div class="card shadow-sm mb-4">
 
-                <!-- FILA SUPERIOR -->
-                <div class="d-flex justify-content-between align-items-center gap-3">
+                <div class="card-body">
 
-                    <!-- BUSCADOR -->
-                    <div class="flex-grow-1">
-                        <input type="text"
-                            id="searchInput"
-                            class="form-control"
-                            placeholder="Buscar objetivo..."
-                            onkeyup="filterObjetives()">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                        <!-- BUSCADOR -->
+                        <div style="max-width:400px; width:100%;">
+                            <input
+                                type="text"
+                                id="searchInput"
+                                class="form-control"
+                                placeholder="Buscar objetivo..."
+                                onkeyup="filterObjetives()">
+                        </div>
+
+                        <!-- BOTON -->
+                        <div>
+                            <?php renderAddObjetive(); ?>
+                        </div>
+
                     </div>
 
-                    <!-- BOTON -->
-                    <div>
-                        <?php renderAddObjetive(); ?>
+
+                    <!-- CAMBIO DE VISTA -->
+                    <div class="d-flex justify-content-center mt-4">
+
+                        <ul class="nav nav-pills">
+
+                            <li class="nav-item">
+                                <button class="nav-link active"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#cardsView">
+                                    Cards
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#tableView">
+                                    Tabla
+                                </button>
+                            </li>
+
+                        </ul>
+
                     </div>
-
-                </div>
-
-                <!-- TABS DE VISTA -->
-                <div class="d-flex justify-content-center mt-3">
-
-                    <ul class="nav nav-pills">
-
-                        <li class="nav-item">
-                            <button class="nav-link active"
-                                data-bs-toggle="tab"
-                                data-bs-target="#cardsView">
-                                Cards
-                            </button>
-                        </li>
-
-                        <li class="nav-item">
-                            <button class="nav-link"
-                                data-bs-toggle="tab"
-                                data-bs-target="#tableView">
-                                Tabla
-                            </button>
-                        </li>
-
-                    </ul>
 
                 </div>
 
             </div>
 
 
-
-
+            <!-- CONTENIDO DE VISTAS -->
             <div class="tab-content">
 
                 <!-- CARDS -->
-                <div class="tab-pane fade show active"
-                    id="cardsView">
+                <div class="tab-pane fade show active" id="cardsView">
 
-                    <div id="cardsContainer">
+                    <div
+                        id="cardsContainer"
+                        class="d-flex flex-wrap gap-3">
+
                         <?php foreach ($objetives as $row) {
                             renderObjetiveCard($row);
                         } ?>
+
                     </div>
+
                 </div>
 
-                <!-- TABLA -->
-                <div class="tab-pane fade"
-                    id="tableView">
 
-                    <div id="tableContainer">
-                        <?php renderObjetivosTable($objetives); ?>
+                <!-- TABLA -->
+                <div class="tab-pane fade" id="tableView">
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-body">
+
+                            <?php renderObjetivosTable($objetives); ?>
+
+                        </div>
+
                     </div>
 
                 </div>
@@ -166,42 +181,54 @@ $Questions = GetDataQuestion();
         <!-- TAB PREGUNTAS -->
         <div class="tab-pane fade" id="preguntasTab">
 
-            <div class="p-4 text-center text-muted">
+            <div class="card shadow-sm">
 
-                <!-- BOTON -->
-                <div>
-                    <?php renderAddQuestion(); ?>
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <h5 class="mb-0">
+                            Preguntas
+                        </h5>
+
+                        <?php renderAddQuestion(); ?>
+
+                    </div>
+
+                    <?php renderQuestionsTable($Questions); ?>
+
                 </div>
-
-
-                <!-- TABLA -->
-
-                <?php renderQuestionsTable($Questions); ?>
-
 
             </div>
 
+        </div>
+
+
+
+        <!-- TAB ASIGNACIONES -->
+        <div class="tab-pane fade" id="asignacionesTab">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center text-muted">
+
+                    <h5>
+                        Módulo de Asignaciones
+                    </h5>
+
+                    <p class="mb-0">
+                        Aquí se mostrarán las asignaciones de objetivos a usuarios.
+                    </p>
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
-
-    <!-- TAB ASIGNACIONES -->
-    <div class="tab-pane fade" id="asignacionesTab">
-
-        <div class="p-4 text-center text-muted">
-            <h5>Módulo de Asignaciones</h5>
-            <p>Aquí se mostrarán las asignaciones de objetivos a usuarios.</p>
-        </div>
-
-    </div>
-
 </div>
-
-</div>
-
-
 
 
 

@@ -8,7 +8,7 @@
 <section class="row g-4 mb-4">
 
     <div class="col-md-3">
-        <div class="card shadow-sm kpi-card text-center" data-kpi="ventas">
+        <div class="card kpi-card border-0 shadow-sm h-100" data-kpi="ventas">
             <div class="card-body">
                 <h6 class="text-muted">Total Ventas</h6>
                 <h3 class="fw-bold text-success">
@@ -19,7 +19,7 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow-sm kpi-card text-center" data-kpi="clientes">
+        <div class="card kpi-card border-0 shadow-sm h-100" data-kpi="clientes">
             <div class="card-body">
                 <h6 class="text-muted">Clientes Activos</h6>
                 <h3 class="fw-bold text-primary">
@@ -30,7 +30,7 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow-sm kpi-card text-center" data-kpi="tickets">
+        <div class="card kpi-card border-0 shadow-sm h-100" data-kpi="tickets">
             <div class="card-body">
                 <h6 class="text-muted">Tickets Abiertos</h6>
                 <h3 class="fw-bold text-warning">
@@ -41,9 +41,9 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow-sm kpi-card text-center" data-kpi="ingresos">
+        <div class="card kpi-card border-0 shadow-sm h-100" data-kpi="ingresos">
             <div class="card-body">
-                <h6 class="text-muted">Ingresos Mensuales</h6>
+                <h6 class="text-muted">Ingresos En KPIS</h6>
                 <h3 class="fw-bold text-dark">
                     $<?= number_format($kpis['ingresos'] ?? 0) ?>
                 </h3>
@@ -58,7 +58,7 @@
 <section class="row g-4">
 
     <div class="col-lg-8">
-        <div class="card shadow-sm">
+        <div class="card border-0 shadow-sm mb-3 rounded-4">
             <div class="card-body">
                 <h5 class="card-title mb-3">Ventas Mensuales</h5>
                 <canvas id="ventasChart" height="120"></canvas>
@@ -67,7 +67,7 @@
     </div>
 
     <div class="col-lg-4">
-        <div class="card shadow-sm">
+        <div class="card border-0 shadow-sm mb-3 rounded-4">
             <div class="card-body">
                 <h5 class="card-title mb-3">Clientes por Departamento</h5>
                 <canvas id="clientesChart" height="120"></canvas>

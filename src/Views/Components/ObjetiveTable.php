@@ -6,9 +6,9 @@ function renderObjetivosTable(array $data): void
         echo '<div class="alert alert-info">No hay objetivos registrados.</div>';
         return;
     }
-
-    echo '<table class="table table-striped table-bordered">';
-    echo '<thead class="table-dark">';
+    echo '<div class="table-gm-container shadow-none border-0">';
+    echo '<table class="table table-striped table-bordered align-middle">';
+    echo '<thead class="colors-gm-primary text-white">';
     echo '<tr>';
     echo '<th>ID</th>';
     echo '<th>Título</th>';
@@ -35,12 +35,13 @@ function renderObjetivosTable(array $data): void
         echo "<td>{$categoria}</td>";
         echo "<td>{$created}</td>";
         echo '<td>
-                <a href="/objetivos/edit?id='.$id.'" class="btn btn-sm btn-warning">Editar</a>
-                <a href="/objetivos/delete?id='.$id.'" class="btn btn-sm btn-danger" onclick="return confirm(\'¿Eliminar objetivo?\')">Eliminar</a>
+                <a href="/objetivos/edit?id=' . $id . '" class="btn btn-sm btn-warning">Editar</a>
+                <a href="/objetivos/delete?id=' . $id . '" class="btn btn-sm btn-danger" onclick="return confirm(\'¿Eliminar objetivo?\')">Eliminar</a>
               </td>';
         echo '</tr>';
     }
 
     echo '</tbody>';
     echo '</table>';
+    echo '</div>';
 }

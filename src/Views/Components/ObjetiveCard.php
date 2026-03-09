@@ -8,7 +8,7 @@ function renderObjetiveCard(array $data): void
     $fecha = htmlspecialchars($data['created_at'] ?? '', ENT_QUOTES, 'UTF-8');
 
     echo "
-        <div class='card objetive-card shadow-sm mb-3' style='max-width:400px'>
+        <div class='card kpi-card border-0 shadow-sm h-100' style='max-width:400px'>
             <div class='card-body'>
                 <h5 class='card-title'>{$titulo}</h5>
                 <p class='card-text'>{$descripcion}</p>
