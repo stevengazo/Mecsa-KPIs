@@ -47,6 +47,20 @@ $objetives = GetDataObjetives();
 $Questions = GetDataQuestion();
 ?>
 
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <div class="bg-white p-2 rounded-circle shadow-sm text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+            <i class="fas fa-chart-bar fa-lg"></i>
+        </div>
+        <div>
+            <h4 class="mb-0 fw-bold text-dark">Configuración</h4>
+            <div class="small text-muted">Establece los KPIS y Preguntas por Usuario</div>
+        </div>
+    </div>
+</div>
+
+
 <div class="container-fluid py-3">
 
     <!-- TABS PRINCIPALES -->
@@ -82,17 +96,26 @@ $Questions = GetDataQuestion();
     <div class="tab-content">
 
         <!-- TAB OBJETIVOS -->
-        <div class="tab-pane fade show active" id="objetivosTab">
-
+        <div class="tab-pane fade active show" id="objetivosTab">
             <!-- CONTROLES SUPERIORES -->
-            <div class="card shadow-sm mb-4">
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
 
-                <div class="card-body">
+                <div class="card-body p-4">
 
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-filter me-2"></i>Filtros
+                        </h5>
+                    </div>
 
-                        <!-- BUSCADOR -->
-                        <div style="max-width:400px; width:100%;">
+                    <div class="row g-3 align-items-end">
+
+                        <!-- BUSCAR OBJETIVO -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">
+                                Objetivo
+                            </label>
+
                             <input
                                 type="text"
                                 id="searchInput"
@@ -101,36 +124,53 @@ $Questions = GetDataQuestion();
                                 onkeyup="filterObjetives()">
                         </div>
 
-                        <!-- BOTON -->
-                        <div>
-                            <?php renderAddObjetive(); ?>
+
+                        <!-- CAMBIO DE VISTA -->
+                        <div class="col-md-4">
+
+                            <label class="form-label fw-semibold">
+                                Vista
+                            </label>
+
+                            <div>
+                                <ul class="nav nav-pills">
+
+                                    <li class="nav-item">
+                                        <button
+                                            class="nav-link active"
+                                            data-bs-toggle="tab"
+                                            data-bs-target="#cardsView">
+                                            Cards
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <button
+                                            class="nav-link"
+                                            data-bs-toggle="tab"
+                                            data-bs-target="#tableView">
+                                            Tabla
+                                        </button>
+                                    </li>
+
+                                </ul>
+                            </div>
+
                         </div>
 
-                    </div>
 
+                        <!-- BOTON ACCION -->
+                        <div class="col-md-4">
 
-                    <!-- CAMBIO DE VISTA -->
-                    <div class="d-flex justify-content-center mt-4">
+                            <label class="form-label fw-semibold">
+                                Acciones
+                            </label>
 
-                        <ul class="nav nav-pills">
+                            <div>
+                                <?php renderAddObjetive(); ?>
+                            </div>
 
-                            <li class="nav-item">
-                                <button class="nav-link active"
-                                    data-bs-toggle="tab"
-                                    data-bs-target="#cardsView">
-                                    Cards
-                                </button>
-                            </li>
-
-                            <li class="nav-item">
-                                <button class="nav-link"
-                                    data-bs-toggle="tab"
-                                    data-bs-target="#tableView">
-                                    Tabla
-                                </button>
-                            </li>
-
-                        </ul>
+                        </div>
 
                     </div>
 
@@ -138,9 +178,8 @@ $Questions = GetDataQuestion();
 
             </div>
 
-
             <!-- CONTENIDO DE VISTAS -->
-            <div class="tab-content">
+            <div class=" card tab-content shadow-sm mb-4 p-2">
 
                 <!-- CARDS -->
                 <div class="tab-pane fade show active" id="cardsView">
